@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Gale Reef",
+    "image": "reef1.jpg",
+    "description": "Gale Reef is a beautiful coral reef destination with clear waters and vibrant marine life."
+  },
+  {
+    "name": "Dawson's Reef",
+    "image": "reef2.jpg",
+    "description": "Dawson's Reef offers stunning underwater views and a peaceful diving experience."
+  },
+  {
+    "name": "Claire's Reef",
+    "image": "reef3.jpg",
+    "description": "Claire's Reef is known for its colorful fish and relaxing snorkeling spots."
+  }
+]

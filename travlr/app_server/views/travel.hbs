@@ -1,0 +1,38 @@
+<div id="header">
+  <div class="wrap">
+    <div id="logo">
+      <a href="/"><img src="/images/logo.png" alt="Travlr Getaways"></a>
+    </div>
+    <ul id="navigation">
+      <li><a href="/">Home</a></li>
+      <li><a href="/travel">Travel</a></li>
+      <li><a href="#">Rooms</a></li>
+      <li><a href="#">Meals</a></li>
+      <li><a href="#">News</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<div id="content">
+  <div class="box">
+    <h1>{{title}}</h1>
+
+    {{#each trips}}
+    <div class="trip">
+      <div class="info">
+        <h2>{{this.name}}</h2>
+        <p>{{this.description}}</p>
+      </div>
+      <img src="/images/{{this.image}}" alt="{{this.name}}">
+    </div>
+    {{/each}}
+  </div>
+</div>
+
+<div id="footer">
+  <div class="wrap">
+    <span>&copy; Travlr Getaways</span>
+  </div>
+</div>
