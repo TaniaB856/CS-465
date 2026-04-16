@@ -23,7 +23,8 @@ mongoose.connection.on('disconnected', () => {
 // Make initial connection
 connect();
 
-// Import schema
-require('./travlr');
+// Import schemas
+require('./trips');
+require('./user'); // 
 
 module.exports = mongoose;

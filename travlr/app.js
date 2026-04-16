@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -11,6 +13,7 @@ var travelRouter = require('./app_server/routes/travlr');
 var apiRouter = require('./app_api/routes/index');
 
 require('./app_api/models/db');
+require('./app_api/models/trips');
 
 var app = express();
 

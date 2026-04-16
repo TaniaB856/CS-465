@@ -1,24 +1,73 @@
 const mongoose = require('mongoose');
-const Trip = require('../models/travlr');
-const Model = mongoose.model('trips');
+require('../models/trips'); // ✅ ensures model is loaded
+const Trip = mongoose.model('trips');
 
+// GET all trips
 const tripsList = async (req, res) => {
-  const q = await Model
-    .find({})
-    .exec();
+  try {
+    const trips = await Trip.find();
+    res.status(200).json(trips);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+};
 
-  if (!q) {
-    return res
-      .status(404)
-      .json(err);
-  } else {
-    return res
-      .status(200)
-      .json(q);
+// GET single trip
+const tripsFindById = async (req, res) => {
+  try {
+    const trip = await Trip.findById(req.params.tripId);
+    if (!trip) {
+      return res.status(404).json({ message: "Trip not found" });
+    }
+    res.status(200).json(trip);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+};
+
+// ADD trip
+const tripsAddTrip = async (req, res) => {
+  try {
+    const trip = await Trip.create(req.body);
+    res.status(201).json(trip);
+  } catch (err) {
+    res.status(400).json(err);
+  }
+};
+
+// UPDATE trip
+const tripsUpdateTrip = async (req, res) => {
+  try {
+    const trip = await Trip.findByIdAndUpdate(
+      req.params.tripId,
+      req.body,
+      { new: true }
+    );
+
+    if (!trip) {
+      return res.status(404).json({ message: "Trip not found" });
+    }
+
+    res.status(200).json(trip);
+  } catch (err) {
+    res.status(400).json(err);
+  }
+};
+
+// DELETE trip
+const tripsDeleteTrip = async (req, res) => {
+  try {
+    await Trip.findByIdAndDelete(req.params.tripId);
+    res.status(204).json(null);
+  } catch (err) {
+    res.status(500).json(err);
   }
 };
 
 module.exports = {
-  tripsList
+  tripsList,
+  tripsFindById,
+  tripsAddTrip,
+  tripsUpdateTrip,
+  tripsDeleteTrip
 };
-
